@@ -28,6 +28,15 @@ class Value:
     def __radd__(self, other):
         return self + other
 
+    def __neg__(self):
+        return self * -1
+
+    def __sub__(self, other):
+        return self + (-other)
+
+    def __rsub__(self, other):
+        return -self + other
+
     def __mul__(self, other):
         other = other if isinstance(other, Value) else Value(other)
         out = Value(self.data * other.data, (self, other), '*')
@@ -44,7 +53,7 @@ class Value:
         return self * other
 
     def __pow__(self, power, modulo=None):
-        assert isinstance(power, (int, float))
+        assert isinstance(power, (int, float)), "only supporting int/float powers for now"
         out = Value(self.data ** power, (self,), f"**{power}")
 
         def _backward():
@@ -53,6 +62,12 @@ class Value:
         out._backward = _backward
 
         return out
+
+    def __truediv__(self, other):
+        return self * (other ** -1)
+
+    def __rtruediv__(self, other):
+        return (self ** -1) * other
 
     def tanh(self):
         t = math.tanh(self.data)
