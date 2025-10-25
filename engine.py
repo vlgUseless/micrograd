@@ -43,6 +43,17 @@ class Value:
     def __rmul__(self, other):
         return self * other
 
+    def __pow__(self, power, modulo=None):
+        assert isinstance(power, (int, float))
+        out = Value(self.data ** power, (self,), f"**{power}")
+
+        def _backward():
+            self.grad += power * (self.data ** (power - 1)) * out.grad
+
+        out._backward = _backward
+
+        return out
+
     def tanh(self):
         t = math.tanh(self.data)
         out = Value(t, (self,), "tanh")
