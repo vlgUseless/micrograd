@@ -25,6 +25,9 @@ class Value:
 
         return out
 
+    def __radd__(self, other):
+        return self + other
+
     def __mul__(self, other):
         other = other if isinstance(other, Value) else Value(other)
         out = Value(self.data * other.data, (self, other), '*')
@@ -36,6 +39,9 @@ class Value:
         out._backward = _backward
 
         return out
+
+    def __rmul__(self, other):
+        return self * other
 
     def tanh(self):
         t = math.tanh(self.data)
