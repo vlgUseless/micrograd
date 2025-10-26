@@ -1,3 +1,7 @@
 .idea/
 .venv/
 __pycache__/
+.pytest_cache/
+micrograd/__pycache__/
+tests/__pycache__/
+micrograd.egg-info/

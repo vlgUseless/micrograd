@@ -1,0 +1,11 @@
+[project]
+name = "micrograd"
+version = "0.0.1"
+description = "Tiny autograd + toy nn"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
